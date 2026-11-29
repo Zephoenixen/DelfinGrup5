@@ -7,7 +7,7 @@ public class CompetitiveMember extends Member {
     private ArrayList<CompetitionResults> competitionResults;
 
     public CompetitiveMember(int memberNumber, String name, Address address, String email, int phoneNumber, LocalDate birthday, Discipline[] disciplines){
-        super(memberNumber, name, address, email,phoneNumber, birthday);
+        super(name, address, email, phoneNumber, birthday, memberNumber);
         this.disciplines = disciplines;
         this.disciplineResult = new ArrayList<>();
         this.competitionResults = new ArrayList<>();

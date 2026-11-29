@@ -21,7 +21,7 @@ public class Member {
         this.birthday = birthday;
         //this.membershipType = CalculateMembership();
         this.active = true;
-        this.hasPaid = true;
+        this.hasPaid = false;
     }
 
     public int getAge() {
@@ -114,7 +114,7 @@ public class Member {
         return "#" + memberID + " | " + name +
                 "\n Address: " + address +
                 "\n Email: " + email + "| TLF:" + phoneNumber +
-        "\n Type: " + calculateMembership() + " (Aktiv: " + active + ")";
+                "\n Type: " + calculateMembership() + " (Aktiv: " + active + ")";
     }
 
 
