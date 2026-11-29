@@ -11,4 +11,12 @@ public class Team {
     public void addMember(CompetitiveMember m){
         teamMembers.add(m);
     }
+
+    public TeamType getTeamType() {
+        return teamType;
+    }
+
+    public ArrayList<CompetitiveMember> getTeamMembers() {
+        return teamMembers;
+    }
 }

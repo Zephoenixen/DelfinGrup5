@@ -82,6 +82,15 @@ public class Member {
 //        return membershipType.getFee();
     }
 
+    public TeamType getTeamType(LocalDate date){
+        if(getAge(date) < 18){
+            return TeamType.JUNIOR;
+        }
+        else {
+            return TeamType.SENIOR;
+        }
+    }
+
     public LocalDate getBirthday() {
         return birthday;
     }

@@ -15,6 +15,10 @@ public class Club {
         members.add(member);
     }
 
+    public TeamManager getTeamManager() {
+        return teamManager;
+    }
+
     public ArrayList<Member> getMembers() {
         return members;
     }

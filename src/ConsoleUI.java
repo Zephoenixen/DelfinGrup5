@@ -29,6 +29,7 @@ public class ConsoleUI {
                     case 1 -> createMember();
                     case 2 -> IO.println("Opret Konkurrencesvømmer");
                     case 3 -> editMember();
+                    case 4 -> assignToTeam();
                     case 0 -> menu = MenuChoice.DEFAULT;
                 }
             } else if (menu == MenuChoice.CASHIER) {
@@ -84,6 +85,7 @@ public class ConsoleUI {
                  1. Opret medlem
                  2. Opret konkurrencesvømmer
                  3. Ændre medlem
+                 4. Tildel til hold (Coach)
                  0. Tilbage
                 """);
         menuFooter();
@@ -218,7 +220,32 @@ public class ConsoleUI {
             default -> IO.println(" ! Ugyldigt valg. ");
         }
     }
-
+    private void assignToTeam(){
+        IO.println("\n -- Tildel konkurrencesvømmer til hold --");
+        int memberNumber = parseInt("Indtast medlemsnummer på konkurrencesvømmeren (0 for at annullere):");
+        if(memberNumber == 0) return;
+        Member member = club.findMember(memberNumber);
+        if(member == null){
+            IO.println("! Intent medlem fundet med nummer " + memberNumber);
+            return;
+        }
+        if(!(member instanceof CompetitiveMember)){
+            IO.println("! Dette er en almindelig motionist, ikke en konkurrencesvømmer.");
+            return;
+        }
+        CompetitiveMember swimmer = (CompetitiveMember) member;
+        club.getTeamManager().assignSwimmer(swimmer);
+        IO.println(swimmer.getName() + "er nu tildelt" + swimmer.getTeamType(LocalDate.now()) + "holdet" );
+        IO.println("\n -- Junior Holdet --");
+        for(CompetitiveMember cm: club.getTeamManager().getJuniorTeam().getTeamMembers()){
+            IO.println(" #" + cm.getMemberNumber() + "|" + cm.getName());
+        }
+        IO.println("\n -- Senior Holdet --");
+        for (CompetitiveMember cm: club.getTeamManager().getSeniorTeam().getTeamMembers())
+        {
+            IO.println("#" + cm.getMemberNumber() + "|" + cm.getName());
+        }
+    }
     private int parseInt(String prompt){
         while (true){
             try{
