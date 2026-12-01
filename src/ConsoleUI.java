@@ -1,23 +1,28 @@
-import javax.swing.plaf.metal.MetalMenuBarUI;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class ConsoleUI {
+
     public MenuChoice menu;
     private Club club;
-    public ConsoleUI(Club club){
+
+    public ConsoleUI(Club club) {
         this.club = club;
     }
+
     MembershipCalculator calculator = new MembershipCalculator();
     MemberEditor memberEditor = new MemberEditor();
 
     public void run() {
         menu = MenuChoice.DEFAULT;
+
         while (true) {
+
             if (menu == MenuChoice.DEFAULT) {
                 showMenu();
                 int choice = parseInt("Vælg: ");
+
                 switch (choice) {
                     case 1 -> showChairmanMenu();
                     case 2 -> showCashierMenu();
@@ -26,35 +31,39 @@ public class ConsoleUI {
                         return;
                     }
                 }
-            }
-            else if (menu == MenuChoice.CHAIRMAN) {
+
+            } else if (menu == MenuChoice.CHAIRMAN) {
                 int choice = parseInt("Vælg: ");
+
                 switch (choice) {
                     case 1 -> createMember();
                     case 2 -> IO.println("Opret Konkurrencesvømmer");
                     case 3 -> showEditMemberMenu();
+                    case 4 -> showMemberList();
                     case 0 -> showMenu();
                 }
-            }
-            else if (menu == MenuChoice.CASHIER) {
 
+            } else if (menu == MenuChoice.CASHIER) {
                 int choice = parseInt("Vælg: ");
+
                 switch (choice) {
                     case 1 -> showExpectedIncome();
                     case 2 -> showUnpaidMembers();
                     case 3 -> registerPayment();
                     case 0 -> showMenu();
                 }
-            }
-            else if (menu == MenuChoice.TRAINER) {
+
+            } else if (menu == MenuChoice.TRAINER) {
                 int choice = parseInt("Vælg: ");
+
                 switch (choice) {
                     case 1 -> IO.println("Trainer");
                     case 0 -> showMenu();
                 }
-            }
-            else if (menu == MenuChoice.MEMBEREDITOR){
+
+            } else if (menu == MenuChoice.MEMBEREDITOR) {
                 int choice = parseInt("Vælg: ");
+
                 switch (choice) {
                     case 1 -> changeName();
                     case 2 -> changeAddress();
@@ -68,13 +77,13 @@ public class ConsoleUI {
 
     private void changePhoneNumber() {
         Member tmpMember = whatMember();
-        int tmpNumber = Integer.parseInt(IO.readln("What is their changed number"));
+        int tmpNumber = parseInt("What is their changed number: ");
         memberEditor.changeNumber(tmpMember, tmpNumber);
     }
 
     private void changeEmail() {
         Member tmpMember = whatMember();
-        String tmpEmail = IO.readln("What is their changed email");;
+        String tmpEmail = IO.readln("What is their changed email: ");
         memberEditor.changeEmail(tmpMember, tmpEmail);
     }
 
@@ -86,12 +95,12 @@ public class ConsoleUI {
 
     private void changeName() {
         Member tmpMember = whatMember();
-        String tmpName = IO.readln("What is their changed name");
+        String tmpName = IO.readln("What is their changed name: ");
         memberEditor.changeName(tmpMember, tmpName);
     }
 
     private Member whatMember() {
-        int ID = Integer.parseInt(IO.readln("What is the ID of the member?"));
+        int ID = parseInt("What is the ID of the member? ");
         return club.findMember(ID);
     }
 
@@ -104,8 +113,7 @@ public class ConsoleUI {
     }
 
     public void menuFooter() {
-        IO.println("""               
-                .·´¯`·.´¯`·.¸¸.·´¯`·.¸><(((º>
+        IO.println("""
                 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
                 """);
     }
@@ -113,127 +121,215 @@ public class ConsoleUI {
     public void showMenu() {
         menu = MenuChoice.DEFAULT;
         menuHeader();
-        IO.println("""  
-                
-                 1. Formand
-                 2. Kassere
-                 3. Træner
-                 0. Afslut
+
+        IO.println("""
+                1. Formand
+                2. Kasserer
+                3. Træner
+                0. Afslut
                 """);
+
         menuFooter();
     }
 
     public void showChairmanMenu() {
         menu = MenuChoice.CHAIRMAN;
         menuHeader();
-        IO.println("""  
-                
-                 1. Opret medlem
-                 2. Opret konkurrencesvømmer
-                 3. Ændre medlem
-                 4. Vis Medlemsliste
-                
+
+        IO.println("""
+                1. Opret medlem
+                2. Opret konkurrencesvømmer
+                3. Ændre medlem
+                4. Vis medlemsliste
+                0. Tilbage
                 """);
+
         menuFooter();
     }
 
     private void showCashierMenu() {
         menu = MenuChoice.CASHIER;
         menuHeader();
-        IO.println("""  
-                
-                 1. Vis årlig kontigent indkomst
-                 2. Vis medlemmer i restance(ubetale)
-                 3. Registrer betaling
-                 0. Tilbage
+
+        IO.println("""
+                1. Vis årlig kontingentindtægt
+                2. Vis medlemmer i restance
+                3. Registrer betaling
+                0. Tilbage
                 """);
+
         menuFooter();
     }
 
     private void showTrainerMenu() {
-        menu= MenuChoice.TRAINER;
+        menu = MenuChoice.TRAINER;
         menuHeader();
-        IO.println("""  
-                
-                 1. Top 5 per disciplin.
-                 2. Sæt medlemmer på hold.
-                 3. Vis ansvarsområde.
-                 0. Tilbage
+
+        IO.println("""
+                1. Top 5 per disciplin
+                2. Sæt medlemmer på hold
+                3. Vis ansvarsområde
+                0. Tilbage
                 """);
+
         menuFooter();
     }
 
-    private void createMember(){
-        DateTimeFormatter euFormat = DateTimeFormatter.ofPattern("[d-M-yyyy][d/M/yyyy][d.M.yyyy]");
-        String name = IO.readln("Fulde navn: ");
-        Address address = createAddress();
-        String email = IO.readln("Email: ");
-        int phoneNumber = Integer.parseInt(IO.readln("Telefon Nummer: "));
-        LocalDate birthday = LocalDate.parse(IO.readln("Fødselsdag DD-MM-YYYY: "), euFormat);
-        menu = MenuChoice.DEFAULT;
-        run();
-        Member member = new Member(name, address,email, phoneNumber,birthday, 1);
-        club.addMember(member);
+    private void createMember() {
+        try {
+            DateTimeFormatter euFormat =
+                    DateTimeFormatter.ofPattern(
+                            "[d-M-yyyy][d/M/yyyy][d.M.yyyy]"
+                    );
+
+            String name = IO.readln("Fulde navn: ");
+            Address address = createAddress();
+            String email = IO.readln("Email: ");
+            int phoneNumber = parseInt("Telefonnummer: ");
+
+            LocalDate birthday = LocalDate.parse(
+                    IO.readln("Fødselsdag DD-MM-YYYY: "),
+                    euFormat
+            );
+
+            Member member = new Member(
+                    name,
+                    address,
+                    email,
+                    phoneNumber,
+                    birthday,
+                    club.nextMemberNumber()
+            );
+
+            club.addMember(member);
+
+            IO.println("Medlem oprettet og gemt! ID: "
+                    + member.getMemberID());
+
+        } catch (RuntimeException e) {
+            IO.println("Medlem blev ikke oprettet: "
+                    + e.getMessage());
+        }
+
+        showChairmanMenu();
     }
 
-    private void showEditMemberMenu(){
+    // NY FUNKTION: VIS MEDLEMSLISTE
+
+    private void showMemberList() {
+        IO.println("\n--- Medlemsliste ---");
+
+        if (club.getMembers().isEmpty()) {
+            IO.println("Ingen medlemmer registreret.");
+            return;
+        }
+
+        for (Member member : club.getMembers()) {
+            IO.println("Medlemsnummer: "
+                    + member.getMemberID());
+
+            IO.println("Navn: "
+                    + member.getName());
+
+            IO.println("Betalt kontingent: "
+                    + (member.hasPaid() ? "Ja" : "Nej"));
+
+            IO.println("--------------------");
+        }
+    }
+
+    private void showEditMemberMenu() {
         menu = MenuChoice.MEMBEREDITOR;
-        IO.println("1. Ændre Navn");
-        IO.println("2. Ændre Address");
-        IO.println("3. Ændre Email");
-        IO.println("4. Ændre Telefonnummer");
+
+        IO.println("1. Ændre navn");
+        IO.println("2. Ændre adresse");
+        IO.println("3. Ændre email");
+        IO.println("4. Ændre telefonnummer");
         IO.println("0. Annuller");
     }
 
     private void showExpectedIncome() {
-        double expectedIncome = club.calculateTotalIncome(LocalDate.now());
-        IO.println("Forventet årlig contingent indkomst: "
+        double expectedIncome =
+                club.calculateTotalIncome(LocalDate.now());
+
+        IO.println("Forventet årlig kontingentindtægt: "
                 + expectedIncome + " kr.");
     }
 
-    private void showUnpaidMembers(){
-      IO.println("\n -- Medlemmer i restance --");
-        ArrayList<Member>unpaid = club.getUnpaidMembers();
-        if(unpaid.isEmpty()){
-            IO.println("Alle medlemmer har betalt deres kontingent!");
+    private void showUnpaidMembers() {
+        IO.println("\n--- Medlemmer i restance ---");
+
+        ArrayList<Member> unpaid = club.getUnpaidMembers();
+
+        if (unpaid.isEmpty()) {
+            IO.println("Alle medlemmer har betalt!");
             return;
         }
-        for(Member m : unpaid){
-            IO.println(" #" + m.calculateMembership() + "|" + m.getName() + " | Skylder: " + m.getMembershipFee() + "kr.");
+
+        for (Member m : unpaid) {
+            IO.println("#" + m.getMemberID()
+                    + " | " + m.getName()
+                    + " | Skylder: "
+                    + m.getMembershipFee() + " kr.");
         }
-        IO.println("Total i restance: " + unpaid.size() + "medlemmer.");
+
+        IO.println("Total i restance: "
+                + unpaid.size() + " medlemmer.");
     }
 
-    private void registerPayment(){
-        IO.println("\n -- Register betaling --");
-        int memberNumber = parseInt("Indsat medlemsnummer (0 for at annullere):");
-        if(memberNumber == 0) return;
+    private void registerPayment() {
+        IO.println("\n--- Registrer betaling ---");
+
+        int memberNumber = parseInt(
+                "Indtast medlemsnummer (0 for at annullere): "
+        );
+
+        if (memberNumber == 0) {
+            return;
+        }
+
+        Member member = club.findMember(memberNumber);
+
+        if (member != null && member.hasPaid()) {
+            IO.println("Medlemmet har allerede betalt.");
+            return;
+        }
+
         boolean success = club.registerPayment(memberNumber);
-        if(success){
-            IO.println("Betaling registeret for medlem #" + memberNumber);
-        }
-        else {
-            IO.println(" ! Intet medlem fundet med nummer" + memberNumber);
+
+        if (success) {
+            IO.println("Betaling registreret for medlem #"
+                    + memberNumber);
+        } else {
+            IO.println("Intet medlem fundet med nummer "
+                    + memberNumber);
         }
     }
 
-
-    private Address createAddress(){
-        String Streetname = IO.readln("Vejnavn: ");
+    private Address createAddress() {
+        String streetName = IO.readln("Vejnavn: ");
         String houseNumber = IO.readln("Nummer: ");
-        int postalCode = Integer.parseInt(IO.readln("Postnummer: "));
+        int postalCode = parseInt("Postnummer: ");
         String city = IO.readln("By: ");
         String country = IO.readln("Land: ");
-        return new Address(Streetname,houseNumber,postalCode,city,country);
+
+        return new Address(
+                streetName,
+                houseNumber,
+                postalCode,
+                city,
+                country
+        );
     }
 
-    private int parseInt(String prompt){
-        while (true){
-            try{
-                return Integer.parseInt(IO.readln(prompt).trim());
-            }
-            catch (NumberFormatException e){
-                IO.println(" ! Indtast venligst et heltal.");
+    private int parseInt(String prompt) {
+        while (true) {
+            try {
+                return Integer.parseInt(
+                        IO.readln(prompt).trim()
+                );
+            } catch (NumberFormatException e) {
+                IO.println("Indtast venligst et heltal.");
             }
         }
     }
