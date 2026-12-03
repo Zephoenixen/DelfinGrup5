@@ -1,0 +1,2 @@
+memberID;name;street;houseNumber;postalCode;city;country;email;phoneNumber;birthday;active;hasPaid
+1;"Mikkel Kjølbye Sørensen";"re 12";"21312312";4400;"Svebølle";"Danmark";"Kjolbye96@gmail.com";60566347;1996-10-24;true;false

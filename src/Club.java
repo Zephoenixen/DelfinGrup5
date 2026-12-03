@@ -4,6 +4,7 @@ import java.util.ArrayList;
 public class Club {
 
     private ArrayList<Member> members = new ArrayList<>();
+    private ArrayList<CompetitiveMember> competitiveMembers = new ArrayList<>();
     private ArrayList<Competition> competitions = new ArrayList<>();
 
     private TeamManager teamManager = new TeamManager();
@@ -23,6 +24,9 @@ public class Club {
 
     public ArrayList<Member> getMembers() {
         return members;
+    }
+    public ArrayList<CompetitiveMember> getCompetitiveMembers(){
+        return competitiveMembers;
     }
 
     public Member findMember(int memberNumber) {
@@ -94,6 +98,10 @@ public class Club {
         }
         return highestNumber + 1;
     }
-
-
+    public void replaceMember(Member oldMember, Member newMember){
+        int i = members.indexOf(oldMember);
+        if(i != -1){
+            members.set(i, newMember);
+        }
+    }
 }
