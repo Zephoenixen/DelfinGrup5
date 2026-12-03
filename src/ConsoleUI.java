@@ -32,7 +32,8 @@ public class ConsoleUI {
                     }
                 }
 
-            } else if (menu == MenuChoice.CHAIRMAN) {
+            }
+            else if (menu == MenuChoice.CHAIRMAN) {
                 int choice = parseInt("Vælg: ");
 
                 switch (choice) {
@@ -53,15 +54,21 @@ public class ConsoleUI {
                     case 0 -> showMenu();
                 }
 
-            } else if (menu == MenuChoice.TRAINER) {
+            }
+            else if (menu == MenuChoice.TRAINER) {
                 int choice = parseInt("Vælg: ");
 
                 switch (choice) {
-                    case 1 -> IO.println("Trainer");
+                    case 1 -> showTop5();
+                    case 2 -> putMemberOnTeam();
+                    case 3 -> showTrainersStudents();
+                    case 4 -> makeCompetition();
+                    case 5 -> makeResult();
                     case 0 -> showMenu();
                 }
 
-            } else if (menu == MenuChoice.MEMBEREDITOR) {
+            }
+            else if (menu == MenuChoice.MEMBEREDITOR) {
                 int choice = parseInt("Vælg: ");
 
                 switch (choice) {
@@ -74,6 +81,7 @@ public class ConsoleUI {
             }
         }
     }
+    // Member Editing
 
     private void changePhoneNumber() {
         Member tmpMember = whatMember();
@@ -117,7 +125,6 @@ public class ConsoleUI {
                 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
                 """);
     }
-
     public void showMenu() {
         menu = MenuChoice.DEFAULT;
         menuHeader();
@@ -168,7 +175,9 @@ public class ConsoleUI {
         IO.println("""
                 1. Top 5 per disciplin
                 2. Sæt medlemmer på hold
-                3. Vis ansvarsområde
+                3. Vis mine elever
+                5. Registrer konkurrence
+                6. Registrer resultat
                 0. Tilbage
                 """);
 
@@ -213,6 +222,50 @@ public class ConsoleUI {
 
         showChairmanMenu();
     }
+
+    // Trainer
+    private void makeResult() {
+        int memberID = parseInt("Hvad er ID'et af medlemmet der har lavet resultatet: ");
+        Member member = club.findMember(memberID);
+        Discipline discipline = makeDiscipline();
+        int time = parseInt("Hvor hurtigt blev det gjort: ");
+        Competition competition = makeCompetition();
+        club.addResult(member,discipline,time, competition);
+    }
+
+    private Discipline makeDiscipline() {
+        DisciplineType disciplineType = null;
+        String choice = IO.readln("Hvilken Disciplintype: ");
+        switch (choice.toLowerCase()) {
+            case "butterfly" -> disciplineType = DisciplineType.BUTTERFLY;
+            case "rygcrawl" -> disciplineType = DisciplineType.BACKCRAWL;
+            case "brystsvømning" -> disciplineType = DisciplineType.BREASTSTROKE;
+            case "crawl" -> disciplineType = DisciplineType.CRAWL;
+        }
+        int length = parseInt("Hvor mange meter i disciplinen: ");
+        return new Discipline(disciplineType, length);
+    }
+
+    private Competition makeCompetition() {
+        String name = IO.readln("Konkurrence navn: ");
+        LocalDate date = createDate();
+        Address location = createAddress();
+        return club.addCompetition(name, date, location);
+    }
+
+
+
+    private void showTrainersStudents() {
+    }
+
+    private void putMemberOnTeam() {
+
+    }
+
+    private void showTop5() {
+    }
+
+
 
     // NY FUNKTION: VIS MEDLEMSLISTE
 
@@ -304,6 +357,13 @@ public class ConsoleUI {
             IO.println("Intet medlem fundet med nummer "
                     + memberNumber);
         }
+    }
+
+    private LocalDate createDate() {
+        int year = parseInt("Hvilket år: ");
+        int month = parseInt("Hvilken måned: ");
+        int day = parseInt("Hvilken dag: ");
+        return LocalDate.of(year,month,day);
     }
 
     private Address createAddress() {

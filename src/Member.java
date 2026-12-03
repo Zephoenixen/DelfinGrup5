@@ -2,13 +2,14 @@ import java.time.LocalDate;
 import java.time.Period;
 
 public class Member {
-    private final int memberID;
-    private String name;
-    private LocalDate birthday;
-    private Address address;
-    private int phoneNumber;
-    private String email;
-    //private MembershipType membershipType;
+    final private int memberID;
+    final private String name;
+    final private LocalDate birthday;
+    final private Address address;
+    final private int phoneNumber;
+    final private String email;
+
+    //Mutable data
     private boolean active;
     private boolean hasPaid;
 
@@ -19,7 +20,6 @@ public class Member {
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.birthday = birthday;
-        //this.membershipType = CalculateMembership();
         this.active = true;
         this.hasPaid = false;
     }
@@ -89,22 +89,6 @@ public class Member {
     }
 
     // Setters
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setAddress(Address address) {
-        this.address = address;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPhoneNumber(int phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
     public void setActive(boolean active) {
         this.active = active;
     }

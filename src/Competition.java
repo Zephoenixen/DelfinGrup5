@@ -1,13 +1,13 @@
 import java.time.LocalDate;
 
 public class Competition {
-    String compName;
-    LocalDate date;
-    String location;
+    final private String compName;
+    final private LocalDate date;
+    final private Address location;
 
-    public Competition(String c, LocalDate d, String l){
-        compName = c;
-        date = d;
-        location = l;
+    public Competition(String competitionName, LocalDate date, Address location) {
+        this.compName = competitionName;
+        this.date = date;
+        this.location = location;
     }
 }
