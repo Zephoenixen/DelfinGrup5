@@ -11,4 +11,8 @@ public class Team {
     public void addMember(CompetitiveMember m){
         teamMembers.add(m);
     }
+
+    public ArrayList<CompetitiveMember> GetMemberList(){
+        return teamMembers;
+    }
 }
