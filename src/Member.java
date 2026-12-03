@@ -13,6 +13,18 @@ public class Member {
     private boolean hasPaid;
 
     public Member(int memberNumber, String name, Address address, String email, int phoneNumber, LocalDate birthday) {
+        // Validate Name (First and Last name required)
+        if(name == null || name.trim().split("\\s+").length<2){
+            throw new IllegalArgumentException("Navn skal indeholde både fornavn og efternavn.");
+        }
+        // Validate Email(Must contain @ and .)
+        if (email == null || !email.matches("^\\S+@\\S+\\.\\S+$")){
+            throw new IllegalArgumentException("Ugyldig email. Den skal indeholde @ og . (f.eks. navn@mail.dk");
+        }
+        // Validate phone number (must be 8 digit)
+        if(phoneNumber < 10000000 || phoneNumber > 99999999){
+            throw new IllegalArgumentException("Telefonnummer skal være præcis 8 cifre (f. eks. 12345678).");
+        }
         this.memberNumber = memberNumber;
         this.name = name;
         this.address = address;
@@ -32,28 +44,10 @@ public class Member {
         return Period.between(birthday, date).getYears();
     }
 
-//    public MembershipType CalculateMembership() {
-//        int age = getAge();
-//        if (!active) {
-//            return MembershipType.PASSIVE;
-//        }
-//        if (age < 18) {
-//            return MembershipType.JUNIOR;
-//        }
-//        if (age < 60) {
-//            return MembershipType.SENIOR;
-//        } else {
-//            return MembershipType.ELDERLY;
-//        }
-//    }
-
     public int getMemberNumber() {
         return memberNumber;
     }
 
-//    public MembershipType getMembershipType() {
-//        return membershipType;
-//    }
     public MembershipType getMembershipType(){
         return getMembershipType(LocalDate.now());
     }
@@ -79,7 +73,6 @@ public class Member {
 
     public double getMembershipFee() {
         return getMembershipType().getFee();
-//        return membershipType.getFee();
     }
 
     public TeamType getTeamType(LocalDate date){

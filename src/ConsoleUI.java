@@ -27,7 +27,7 @@ public class ConsoleUI {
                 int choice = parseInt("Vælg: ");
                 switch (choice) {
                     case 1 -> createMember();
-                    case 2 -> IO.println("Opret Konkurrencesvømmer");
+                    case 2 -> CompetitiveMember.createCompetitiveMember(club);
                     case 3 -> editMember();
                     case 4 -> assignToTeam();
                     case 0 -> menu = MenuChoice.DEFAULT;
@@ -116,24 +116,32 @@ public class ConsoleUI {
     }
     private void createMember(){
         DateTimeFormatter euFormat = DateTimeFormatter.ofPattern("[d-M-yyyy][d/M/yyyy][d.M.yyyy]");
-        String name = IO.readln("Fulde navn: ");
-        Address address = createAddress();
-        String email = IO.readln("Email: ");
-        int phoneNumber = parseInt("Telefon Nummer: ");
-        LocalDate birthday = null;
-        while (birthday == null){
-            try {
-                String dateStr = IO.readln("Fødselsdag DD-MM-YYYY: ");
-                birthday = LocalDate.parse(dateStr, euFormat);
+        boolean success = false;
+        while (!success) {
+            String name = IO.readln("Fulde navn: (Fornavn og Efternavn): ");
+            Address address = createAddress();
+            String email = IO.readln("Email: ");
+            int phoneNumber = parseInt("Telefon Nummer: (8 cifre):");
+            LocalDate birthday = null;
+            while (birthday == null) {
+                try {
+                    String dateStr = IO.readln("Fødselsdag DD-MM-YYYY: ");
+                    birthday = LocalDate.parse(dateStr, euFormat);
+                } catch (Exception e) {
+                    IO.println(" ! Ugyldig dato. Prøv igen. ");
+                }
             }
-            catch (Exception e){
-                IO.println(" ! Ugyldig dato. Prøv igen. ");
+            try {
+                int memberNumber = club.nextMemberNumber();
+                Member newMember = new Member(memberNumber, name, address, email, phoneNumber, birthday);
+                club.addMember(newMember);
+                IO.println("\n Medlem oprettet: " + newMember);
+                success = true;
+            } catch (IllegalArgumentException e){
+                IO.println("\n Fejl i oplysningerne:" + e.getMessage());
+                IO.println("Lad os prøve igen---\n");
             }
         }
-        int memberNumber = club.nextMemberNumber();
-        Member newMember = new Member(memberNumber, name, address, email, phoneNumber, birthday);
-        club.addMember(newMember);
-        IO.println("\n Medlem oprettet: " + newMember);
         menu = MenuChoice.DEFAULT;
     }
     private Address createAddress(){
