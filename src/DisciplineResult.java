@@ -1,9 +1,9 @@
 public class DisciplineResult {
     final private Discipline discipline;
     final private int time;
-    final private CompetitiveMember achiever;
+    final private Member achiever;
 
-    public DisciplineResult(Discipline discipline, int time, CompetitiveMember achiever){
+    public DisciplineResult(Discipline discipline, int time, Member achiever){
         this.discipline = discipline;
         this.time = time;
         this.achiever = achiever;
@@ -13,7 +13,7 @@ public class DisciplineResult {
         return discipline;
     }
 
-    public CompetitiveMember getAchiever() {
+    public Member getAchiever() {
         return achiever;
     }
 

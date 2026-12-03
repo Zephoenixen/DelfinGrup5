@@ -5,7 +5,9 @@ public class Club {
 
     private ArrayList<Member> members = new ArrayList<>();
     private ArrayList<Competition> competitions = new ArrayList<>();
+
     private TeamManager teamManager = new TeamManager();
+    private ScoreManager scoreManager = new ScoreManager();
 
     public Club() {
         members.addAll(FileHandler.loadMembers());
@@ -61,14 +63,26 @@ public class Club {
         return total;
     }
 
-    private boolean addCompetition(Competition c) {
+    public Competition addCompetition(String name, LocalDate date, Address location) {
+        Competition c = new Competition(name,date,location);
+
         for (Competition competition : competitions) {
             if (competition.equals(c)) {
-                return false;
+                return null;
             }
         }
         competitions.add(c);
-        return true;
+        return c;
+    }
+
+    public boolean addResult(Member member, Discipline discipline, int time, Competition competition) {
+         var result = new CompetitionResult(discipline, time, member, competition);
+        return scoreManager.addCompetitive(result);
+    }
+
+    public boolean addResult(Member member, Discipline discipline, int time) {
+        var result = new DisciplineResult(discipline, time, member);
+        return scoreManager.addCasual(result);
     }
 
     public int nextMemberNumber() {
@@ -80,4 +94,6 @@ public class Club {
         }
         return highestNumber + 1;
     }
+
+
 }

@@ -6,7 +6,7 @@ public class ScoreManager {
     Comparator<DisciplineResult> sorter = new SortByTime();
 
     private ArrayList<DisciplineResult> casualResults;
-    private ArrayList<CompetitionResults> competitionResults;
+    private ArrayList<CompetitionResult> competitionResults;
 
     public ScoreManager(){
 
@@ -25,9 +25,9 @@ public class ScoreManager {
         return (ArrayList<DisciplineResult>) tmpList.stream().sorted(sorter).toList();
     }
 
-    public ArrayList<CompetitionResults> getCompetitionResultsOrdered(Discipline disciplineWanted){
-        ArrayList<CompetitionResults> tmpList = new ArrayList<>();
-        for (CompetitionResults results : competitionResults){
+    public ArrayList<CompetitionResult> getCompetitionResultsOrdered(Discipline disciplineWanted){
+        ArrayList<CompetitionResult> tmpList = new ArrayList<>();
+        for (CompetitionResult results : competitionResults){
             if(results.getDiscipline() == disciplineWanted){
                 tmpList.add(results);
             }
@@ -35,8 +35,23 @@ public class ScoreManager {
         if(tmpList.isEmpty()) return null;
 
         // we sort it if it ain't empty
-        return (ArrayList<CompetitionResults>) tmpList.stream().sorted(sorter).toList();
+        return (ArrayList<CompetitionResult>) tmpList.stream().sorted(sorter).toList();
     }
 
+
+    public boolean addCasual(DisciplineResult result){
+        for (DisciplineResult res : casualResults){
+            if (result == res) return false;
+        }
+        casualResults.add(result);
+        return true;
+    }
+    public boolean addCompetitive(CompetitionResult result){
+        for (CompetitionResult res : competitionResults){
+            if (result == res) return false;
+        }
+        competitionResults.add(result);
+        return true;
+    }
 
 }
