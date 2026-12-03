@@ -45,7 +45,8 @@ public class ConsoleUI {
                     case 0 -> menu = MenuChoice.DEFAULT;
                 }
 
-            } else if (menu == MenuChoice.CASHIER) {
+            }
+            else if (menu == MenuChoice.CASHIER) {
                 int choice = parseInt("");
 
                 switch (choice) {
@@ -177,15 +178,6 @@ public class ConsoleUI {
             menuHeader();
 
             IO.println("""
-                    1. Top 5 per disciplin
-                    2. Sæt medlemmer på hold
-                    3. Vis ansvarsområde
-                    0. Tilbage
-                    """);
-
-            menuFooter();
-        }
-        IO.println("""
                 1. Top 5 per disciplin
                 2. Sæt medlemmer på hold
                 3. Vis mine elever
@@ -193,6 +185,9 @@ public class ConsoleUI {
                 6. Registrer resultat
                 0. Tilbage
                 """);
+
+            menuFooter();
+        }
 
         private void createMember () {
             try {
@@ -230,6 +225,10 @@ public class ConsoleUI {
                 LocalDate birthday = LocalDate.parse(IO.readln("Fødselsdag DD-MM-YYYY: "), euFormat
 
                 );
+            } finally {
+
+            }
+        }
 
     // Trainer
     private void makeResult() {
@@ -276,18 +275,6 @@ public class ConsoleUI {
 
 
     // NY FUNKTION: VIS MEDLEMSLISTE
-
-                club.addMember(competitiveMember);
-
-                IO.println("Konkurrence medlem oprettet og gemt! ID: " + competitiveMember.getMemberID());
-
-            } catch (RuntimeException e) {
-                IO.println("Kokurrence medlem blev ikke oprettet: " + e.getMessage());
-            }
-
-            showChairmanMenu();
-        }
-
         //DisciplineType is our ENUM
         public List<DisciplineType> selectDisciplines () {
             DisciplineType[] allDisciplines = DisciplineType.values();
@@ -470,16 +457,13 @@ public class ConsoleUI {
         );
     }
 
-            return new Address(streetName, houseNumber, postalCode, city, country);
-        }
-
-        private int parseInt (String prompt){
-            while (true) {
-                try {
-                    return Integer.parseInt(IO.readln(prompt).trim());
-                } catch (NumberFormatException e) {
-                    IO.println("Indtast venligst et heltal.");
-                }
+    private int parseInt (String prompt){
+        while (true) {
+            try {
+                return Integer.parseInt(IO.readln(prompt).trim());
+            } catch (NumberFormatException e) {
+                IO.println("Indtast venligst et heltal.");
             }
         }
     }
+}
