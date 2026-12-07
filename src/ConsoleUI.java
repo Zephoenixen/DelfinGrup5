@@ -275,6 +275,8 @@ public class ConsoleUI {
 
 
     // NY FUNKTION: VIS MEDLEMSLISTE
+
+
         //DisciplineType is our ENUM
         public List<DisciplineType> selectDisciplines () {
             DisciplineType[] allDisciplines = DisciplineType.values();
