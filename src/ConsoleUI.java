@@ -6,14 +6,14 @@ import java.util.List;
 public class ConsoleUI {
 
     public MenuChoice menu;
-    private Club club;
+    final private Club club;
 
     public ConsoleUI(Club club) {
         this.club = club;
     }
 
-    MembershipCalculator calculator = new MembershipCalculator();
     MemberEditor memberEditor = new MemberEditor();
+    TeamManager teamManager = new TeamManager();
 
     public void run() {
         menu = MenuChoice.DEFAULT;
@@ -63,12 +63,10 @@ public class ConsoleUI {
                 switch (choice) {
                     case 1 -> showTop5();
                     case 2 -> putMemberOnTeam();
-                    case 3 -> showTrainersStudents();
-                    case 4 -> makeCompetition();
-                    case 5 -> makeResult();
+                    case 3 -> makeCompetition();
+                    case 4 -> makeResult();
                     case 0 -> showMenu();
                 }
-
             }
             else if (menu == MenuChoice.MEMBEREDITOR) {
                 int choice = parseInt("Vælg: ");
@@ -260,16 +258,21 @@ public class ConsoleUI {
         return club.addCompetition(name, date, location);
     }
 
-
-
-    private void showTrainersStudents() {
-    }
-
     private void putMemberOnTeam() {
-
+        CompetitiveMember cMember = (CompetitiveMember) whatMember();
+        if(cMember.amImposter()){
+            //createCompMember;
+            // make that member cMember
+        }
+        teamManager.addMember(cMember);
     }
 
     private void showTop5() {
+       Discipline discipline = makeDiscipline();
+
+       for(CompetitionResult cRes : club.getTop(5, discipline)){
+           IO.print(cRes.getTime() + " : " + cRes.getAchiever() + ". - " + cRes.getDiscipline());
+       };
     }
 
 

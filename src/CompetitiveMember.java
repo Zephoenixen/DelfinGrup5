@@ -17,5 +17,7 @@ public class CompetitiveMember extends Member {
             disciplines.add(discipline);
         }
     }
+    
+    public boolean amImposter(){ return disciplines.isEmpty(); }
 
 }
