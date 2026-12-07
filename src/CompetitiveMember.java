@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CompetitiveMember extends Member {
-    private Discipline[] disciplines;
+    private List<DisciplineType> disciplines;
 
     public CompetitiveMember(List<DisciplineType> disciplines, String name, Address address, String email, int phoneNumber, LocalDate birthday ,int memberNumber){
         super(name, address, email, phoneNumber, birthday, memberNumber);
