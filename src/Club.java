@@ -2,7 +2,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Club {
-
+    
+    final private ArrayList<Member> members = new ArrayList<>();
     final private ArrayList<Member> members = new ArrayList<>();
     final private ArrayList<Competition> competitions = new ArrayList<>();
 
@@ -23,6 +24,9 @@ public class Club {
 
     public ArrayList<Member> getMembers() {
         return members;
+    }
+    public ArrayList<CompetitiveMember> getCompetitiveMembers(){
+        return competitiveMembers;
     }
 
     public Member findMember(int memberNumber) {
@@ -104,6 +108,10 @@ public class Club {
         }
         return highestNumber + 1;
     }
-
-
+    public void replaceMember(Member oldMember, Member newMember){
+        int i = members.indexOf(oldMember);
+        if(i != -1){
+            members.set(i, newMember);
+        }
+    }
 }
