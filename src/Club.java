@@ -2,13 +2,13 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Club {
+    
+    final private ArrayList<Member> members = new ArrayList<>();
+    final private ArrayList<Member> members = new ArrayList<>();
+    final private ArrayList<Competition> competitions = new ArrayList<>();
 
-    private ArrayList<Member> members = new ArrayList<>();
-    private ArrayList<CompetitiveMember> competitiveMembers = new ArrayList<>();
-    private ArrayList<Competition> competitions = new ArrayList<>();
-
-    private TeamManager teamManager = new TeamManager();
-    private ScoreManager scoreManager = new ScoreManager();
+    final private TeamManager teamManager = new TeamManager();
+    final private ScoreManager scoreManager = new ScoreManager();
 
     public Club() {
         members.addAll(FileHandler.loadMembers());
@@ -77,6 +77,16 @@ public class Club {
         }
         competitions.add(c);
         return c;
+    }
+
+    public ArrayList<CompetitionResult> getTop(int num, Discipline discipline){
+        ArrayList<CompetitionResult> cList = scoreManager.getCompetitionResultsOrdered(discipline);
+        ArrayList<CompetitionResult> finList = new ArrayList<>();
+        for (int i = 0; i < num; i++) {
+            finList.add(cList.get(i)); 
+        }
+        return finList;
+        
     }
 
     public boolean addResult(Member member, Discipline discipline, int time, Competition competition) {
