@@ -4,7 +4,7 @@ import java.util.ArrayList;
 public class Club {
     
     final private ArrayList<Member> members = new ArrayList<>();
-    final private ArrayList<Member> members = new ArrayList<>();
+    final private ArrayList<CompetitiveMember> competitiveMembers = new ArrayList<>();
     final private ArrayList<Competition> competitions = new ArrayList<>();
 
     final private TeamManager teamManager = new TeamManager();

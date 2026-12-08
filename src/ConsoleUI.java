@@ -33,7 +33,7 @@ public class ConsoleUI {
 
             }
             else if (menu == MenuChoice.CHAIRMAN) {
-                int choice = parseInt("Vælg: ");
+                int choice = parseInt("");
 
                 switch (choice) {
                     case 1 -> createMember();
@@ -58,7 +58,7 @@ public class ConsoleUI {
 
             }
             else if (menu == MenuChoice.TRAINER) {
-                int choice = parseInt("Vælg: ");
+                int choice = parseInt("");
 
                 switch (choice) {
                     case 1 -> showTop5();
@@ -69,7 +69,7 @@ public class ConsoleUI {
                 }
             }
             else if (menu == MenuChoice.MEMBEREDITOR) {
-                int choice = parseInt("Vælg: ");
+                int choice = parseInt("");
 
                 switch (choice) {
                     case 1 -> changeName();
@@ -87,24 +87,32 @@ public class ConsoleUI {
             Member tmpMember = whatMember();
             int tmpNumber = parseInt("What is their changed number: ");
             memberEditor.changeNumber(tmpMember, tmpNumber);
+            IO.println("Phonenumber changed: "+ tmpMember);
+            menu = MenuChoice.MEMBEREDITOR;
         }
 
         private void changeEmail () {
             Member tmpMember = whatMember();
             String tmpEmail = IO.readln("What is their changed email: ");
             memberEditor.changeEmail(tmpMember, tmpEmail);
+            IO.println("Email changed: " + tmpEmail);
+            menu = MenuChoice.MEMBEREDITOR;
         }
 
         private void changeAddress () {
             Member tmpMember = whatMember();
             Address address = createAddress();
             memberEditor.changeAddress(tmpMember, address);
+            IO.println("Address changed: "+address);
+            menu = MenuChoice.MEMBEREDITOR;
         }
 
         private void changeName () {
             Member tmpMember = whatMember();
             String tmpName = IO.readln("What is their changed name: ");
             memberEditor.changeName(tmpMember, tmpName);
+            IO.println("Name changed: "+tmpName);
+            menu = MenuChoice.MEMBEREDITOR;
         }
 
         private Member whatMember () {
@@ -376,6 +384,7 @@ public class ConsoleUI {
 
                 IO.println("--------------------");
             }
+            IO.println("Tryk 0 for at gå tilbage");
         }
 
         private void showEditMemberMenu () {
@@ -395,6 +404,7 @@ public class ConsoleUI {
             double expectedIncome = club.calculateTotalIncome(LocalDate.now());
 
             IO.println("Forventet årlig kontingentindtægt: " + expectedIncome + " kr.");
+            IO.println("Tryk 0 for at gå tilbage");
         }
 
         private void showUnpaidMembers () {
@@ -405,6 +415,7 @@ public class ConsoleUI {
             if (unpaid.isEmpty()) {
                 IO.println("Alle medlemmer har betalt!");
                 return;
+
             }
 
             for (Member m : unpaid) {
@@ -412,6 +423,7 @@ public class ConsoleUI {
             }
 
             IO.println("Total i restance: " + unpaid.size() + " medlemmer.");
+            IO.println("Tryk 0 for at gå tilbage");
         }
 
         private void registerPayment () {
@@ -437,6 +449,7 @@ public class ConsoleUI {
             } else {
                 IO.println("Intet medlem fundet med nummer " + memberNumber);
             }
+            IO.println("Tryk 0 for at gå tilbage");
         }
 
     private LocalDate createDate() {
