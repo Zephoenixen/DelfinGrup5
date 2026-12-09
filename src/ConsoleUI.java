@@ -186,9 +186,8 @@ public class ConsoleUI {
             IO.println("""
                 1. Top 5 per disciplin
                 2. Sæt medlemmer på hold
-                3. Vis mine elever
-                5. Registrer konkurrence
-                6. Registrer resultat
+                3. Registrer konkurrence
+                4. Registrer resultat
                 0. Tilbage
                 """);
 
